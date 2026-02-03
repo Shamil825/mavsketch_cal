@@ -1,65 +1,244 @@
-import Image from "next/image";
+// import Image from "next/image";
+"use client";
+import { useState } from "react";
 
 export default function Home() {
+  const [result, setResult] = useState(0);
+  const [firstVal, setFirstVal] = useState(0);
+  const [secondVal, setSecondVal] = useState(0);
+  const [history, setHistory] = useState([0, 1]);
+  // const styleContainer = (height, width) => {
+  //   {
+  //     backgroundColor: "white";
+  //     width: width;
+  //     height: height;
+  //     padding: "5px";
+  //   }
+  // };
+
+  const add = (a: number, b: number) => {
+    const res = a + b;
+    setHistory([...history, res]);
+    return setResult(a + b);
+  };
+
+  const sub = (a: number, b: number) => {
+    return setResult(a - b);
+  };
+
+  const div = (a: number, b: number) => {
+    return setResult(a / b);
+  };
+
+  const mod = (a: number, b: number) => {
+    return setResult(a * b);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div
+      style={{
+        backgroundColor: "white",
+        width: "100vh",
+        height: "1500px",
+        padding: "5px",
+      }}
+      // style={styleContainer(200, 300)}
+    >
+      <div
+        style={{
+          height: "400px",
+          width: "300px",
+          borderRadius: "10px",
+          borderColor: "grey",
+          borderWidth: "2px",
+          padding: "5px",
+        }}
+      >
+        <div
+          style={{
+            height: "30px",
+            width: "280px",
+            borderRadius: "3px",
+            borderColor: "grey",
+            borderWidth: "2px",
+            padding: "5px",
+            display: "flex",
+            color: "black",
+          }}
+          onClick={() => {
+            setHistory([]);
+          }}
+        >
+          clr
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div
+          style={{
+            height: "40px",
+            width: "280px",
+            paddingTop: "5px",
+            display: "flex",
+            gap: "2px",
+          }}
+        >
+          <div
+            style={{
+              height: "30px",
+              width: "50%",
+              borderRadius: "3px",
+              borderWidth: "2px",
+              color: "black",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <input
+              value={firstVal}
+              style={{
+                width: "100%",
+                borderColor: "grey",
+                textAlign: "center",
+              }}
+              type="number"
+              onChange={(e) => {
+                console.log("11111111111111111111", parseInt(e.target.value));
+
+                setFirstVal(parseInt(e.target.value));
+              }}
+            ></input>
+          </div>
+          <div
+            style={{
+              height: "30px",
+              width: "50%",
+              borderRadius: "3px",
+              borderWidth: "2px",
+              color: "black",
+            }}
           >
-            Documentation
-          </a>
+            <input
+              value={secondVal}
+              style={{
+                width: "100%",
+                borderColor: "grey",
+                textAlign: "center",
+              }}
+              type="number"
+              onChange={(e) => {
+                setSecondVal(parseInt(e.target.value));
+              }}
+            ></input>
+          </div>
         </div>
-      </main>
+
+        <div
+          style={{
+            height: "40px",
+            width: "280px",
+            paddingTop: "5px",
+            display: "flex",
+            gap: "2px",
+          }}
+        >
+          <div
+            style={{
+              height: "30px",
+              width: "25%",
+              borderRadius: "3px",
+              borderColor: "grey",
+              borderWidth: "2px",
+              padding: "2px",
+              color: "black",
+              textAlign: "center",
+            }}
+            onClick={() => {
+              add(firstVal, secondVal);
+            }}
+          >
+            +
+          </div>
+          <div
+            style={{
+              height: "30px",
+              width: "25%",
+              borderRadius: "3px",
+              borderColor: "grey",
+              borderWidth: "2px",
+              padding: "2px",
+              color: "black",
+              textAlign: "center",
+            }}
+            onClick={() => {
+              sub(firstVal, secondVal);
+            }}
+          >
+            -
+          </div>
+          <div
+            style={{
+              height: "30px",
+              width: "25%",
+              borderRadius: "3px",
+              borderColor: "grey",
+              borderWidth: "2px",
+              padding: "2px",
+              color: "black",
+              textAlign: "center",
+            }}
+            onClick={() => {
+              mod(firstVal, secondVal);
+            }}
+          >
+            *
+          </div>
+          <div
+            style={{
+              height: "30px",
+              width: "25%",
+              borderRadius: "3px",
+              borderColor: "grey",
+              borderWidth: "2px",
+              padding: "2px",
+              color: "black",
+              textAlign: "center",
+            }}
+            onClick={() => {
+              div(firstVal, secondVal);
+            }}
+          >
+            /
+          </div>
+        </div>
+
+        <div
+          style={{
+            height: "50px",
+            width: "280px",
+            borderRadius: "3px",
+            borderColor: "grey",
+            borderWidth: "2px",
+            padding: "5px",
+            color: "black",
+            textAlign: "center",
+          }}
+        >
+          {result}
+        </div>
+        <div
+          style={{
+            height: "50px",
+            width: "280px",
+            borderRadius: "3px",
+            borderColor: "grey",
+            borderWidth: "2px",
+            padding: "5px",
+            color: "black",
+            textAlign: "center",
+          }}
+        >
+          {history.map((dat: number) => (
+            // eslint-disable-next-line react/jsx-key
+            <div>{dat}</div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
